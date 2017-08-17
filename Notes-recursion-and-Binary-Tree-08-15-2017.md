@@ -101,6 +101,88 @@ public class BST
     }
 }
 --
+Deleting Nodes
+
+public class BST
+{
+    private Node root;
+
+    public BST()
+    {
+        root = null;
+    }
+    
+    public void remove(int val)
+    {
+        //Search
+        if(root != null)
+        {
+            Node parent = null; 
+            Node delNode = root; 
+            boolean found = false;
+        while(delNoe != null && !found)
+        {
+            if(delNode.value == val)
+                found = true;
+            else
+            {
+                parent = delNode;
+                delNode = delNode.value < val;
+                                ? delNode.right;
+                                : delNode.left;
+            }    
+        }
+
+        //if found, delete
+        if (found)
+        {
+             //two children
+             if (delNode.left && delNode.right)
+             {
+                 Node pre = getInOrderPredecessor(delNode);
+                 
+                 if (pred != null)
+                 {
+                     int temp = delNode.value;
+                     delNode.value = pred.value;
+                     pred.value = temp;
+                     remove(temp);
+                     //delNode = pred;
+                 }
+             }
+             //no children
+             if (!delNode.left && !delNode.right)
+             {
+                 if (parent.left)
+                     parent.left = null;
+                 else
+                     parent.right = null;
+             }
+             // one child
+             else
+             {
+                 Node child = delNode.left == null ? delNode.right : delNode.left;
+                 if (parent.left == delNode)
+                    parent.left = child
+                 else
+                    parent.right = child; 
+             }
+        }
+    }
+    
+    private Node getInOrderPredecessor(Node tree)
+    {
+         Node currNode = tree;
+         if (curr != null)
+         {
+              while(curr.right != null)
+                  curr = curr.right;
+              return curr;
+         }
+         return null;
+    }
+
+--
 public static void main(String[] args) {
     BST tree = new BST();
     tree.add(52);
